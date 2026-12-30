@@ -120,8 +120,8 @@ html, body, .stApp, [data-testid="stAppViewContainer"] {
 .meridian-brand {display:flex;align-items:center;gap:11px;margin:1rem 0 1.25rem;
     color:var(--cc-fg);white-space:nowrap;}
 .meridian-brand-wordmark{font-family:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
-    font-size:1.1rem;font-weight:700;letter-spacing:-.045em;line-height:1.2;}
-.meridian-brand-icon{display:inline-block;flex:none;width:36px;height:34px;position:relative;}
+    font-size:1.5rem;font-weight:750;letter-spacing:-.045em;line-height:1.2;}
+.meridian-brand-icon{display:inline-block;flex:none;width:48px;height:48px;position:relative;}
 .meridian-brand-accent{color:var(--cc-highlight);}
  .stApp [data-testid="stSidebar"] .stButton button{
     min-height:47px!important;border:1px solid var(--cc-border)!important;border-radius:11px!important;
