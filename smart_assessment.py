@@ -267,7 +267,7 @@ def assessment_pdf(name, ratings, sources, evidence):
     small=ParagraphStyle("SmallSkill",parent=styles["BodyText"],fontSize=8.5,leading=11)
     head=ParagraphStyle("SkillHeader",parent=small,textColor=colors.white,fontName="Helvetica-Bold")
     count=sum(ratings.get(s) is not None for s in SKILLS)
-    story=[Paragraph("CareerCompass",styles["Heading2"]),
+    story=[Paragraph("CareerFinder",styles["Heading2"]),
            Paragraph("Personal skill assessment",styles["Title"]),
            Paragraph(f"Prepared for: {escape((name or 'Student')[:120])} | {date.today().isoformat()}",styles["BodyText"]),
            Paragraph(f"Skills rated: {count}/{len(SKILLS)}. Quiz scores are provisional estimates, not validated aptitude or professional qualifications.",styles["BodyText"]),
@@ -285,7 +285,7 @@ def assessment_pdf(name, ratings, sources, evidence):
                   Paragraph("Each adaptive check asks four questions. At least three non-skipped answers are required for a suggested rating. The rating combines answer correctness with the highest demonstrated question difficulty, up to 8/10. Scenario questions measure responses to examples, not actual behavior. Users can keep or adjust any estimate. Unassessed skills are not treated as evidence in the personalized KNN recommendation.",styles["BodyText"])])
     def footer(c,d):
         c.setFillColor(ink); c.setFont("Helvetica",9)
-        c.drawString(42,24,"CareerCompass | Academic prototype")
+        c.drawString(42,24,"CareerFinder | Academic prototype")
         c.drawRightString(A4[0]-42,24,str(d.page))
     doc.build(story,onFirstPage=footer,onLaterPages=footer)
     return buffer.getvalue()
@@ -348,4 +348,4 @@ def render_assessment(save_callback):
         if rated or draft["evidence"]:
             st.download_button("Download skill assessment PDF",
                 assessment_pdf(draft["profile"]["name"],draft["ratings"],draft["sources"],draft["evidence"]),
-                file_name="CareerCompass_Skill_Assessment.pdf",mime="application/pdf",key="_cc_draft_pdf",icon=":material/download:")
+                file_name="CareerFinder_Skill_Assessment.pdf",mime="application/pdf",key="_cc_draft_pdf",icon=":material/download:")

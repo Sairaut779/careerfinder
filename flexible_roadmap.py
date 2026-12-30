@@ -211,7 +211,7 @@ def plan_pdf(c,weeks,done,minutes,selected_track=None):
     for i,(topic,tasks) in enumerate(weeks):
         if i%2==0:
             if i: story.append(PageBreak())
-            story.extend([p(f'CareerCompass | {total}-day learning plan','Title'),p(c+' | '+str(minutes)+' minutes/day | '+str(len(done))+'/'+str(total)+' completed'),p('Learning path: '+chosen.name),p('Languages: '+(', '.join(chosen.languages) or 'Not required for this path')),p('Tools: '+chosen.tools),p('Exploratory study plan; not a professional qualification.'),Spacer(1,8)])
+            story.extend([p(f'CareerFinder | {total}-day learning plan','Title'),p(c+' | '+str(minutes)+' minutes/day | '+str(len(done))+'/'+str(total)+' completed'),p('Learning path: '+chosen.name),p('Languages: '+(', '.join(chosen.languages) or 'Not required for this path')),p('Tools: '+chosen.tools),p('Exploratory study plan; not a professional qualification.'),Spacer(1,8)])
         story.append(p(f'Week {i+1}: {topic}','Heading2'))
         rows=[[p('Day'),p('Learning activity'),p('Done')]]
         for j,task in enumerate(tasks):

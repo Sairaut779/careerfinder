@@ -150,7 +150,7 @@ def development_section(x,c):
     st.button('Open your personalized development plan',key='development_'+c,icon=':material/route:',on_click=open_plan,args=(c,))
 
 def main():
-    st.set_page_config(page_title='CareerCompass | Career guidance',page_icon='🧭',layout='wide',initial_sidebar_state='auto')
+    st.set_page_config(page_title='CareerFinder | Career guidance',page_icon='📍',layout='wide',initial_sidebar_state='auto')
     train,test=load()
     st.session_state.setdefault('skills',[5]*len(SKILLS))
     st.session_state.setdefault('history',[])
@@ -158,6 +158,7 @@ def main():
     if st.session_state.nav_group not in PAGES:
         st.session_state.nav_group = 'Home'
     st.sidebar.markdown(BRAND_HTML,unsafe_allow_html=True)
+    st.sidebar.caption("Adapted from CareerCompass")
     group=st.session_state.nav_group
     for name in PAGES:
         st.sidebar.button(name, key='nav_button_'+name, icon=NAV_ICONS[name], type='primary' if name==group else 'secondary', use_container_width=True, on_click=navigate,args=(name,))
@@ -320,7 +321,7 @@ def main():
             st.session_state['prepared_roadmap']=(c,selected_name,months,minutes,frozenset(done),plan_pdf(c,weeks,done,minutes,selected_track=chosen))
         prepared=st.session_state.get('prepared_roadmap')
         if prepared and prepared[:5]==(c,selected_name,months,minutes,frozenset(done)):
-            st.download_button('Download / print learning plan (PDF)',prepared[5],file_name=f'CareerCompass_{c.replace(chr(32),chr(95)).replace(chr(47),chr(45))}_{months}_month_plan.pdf',mime='application/pdf',type='primary',icon=':material/download:')
+            st.download_button('Download / print learning plan (PDF)',prepared[5],file_name=f'CareerFinder_{c.replace(chr(32),chr(95)).replace(chr(47),chr(45))}_{months}_month_plan.pdf',mime='application/pdf',type='primary',icon=':material/download:')
         st.caption('Open the downloaded PDF and press Ctrl+P to print.')
         blocks=list(range(0,len(weeks),4))
         start=st.selectbox('Choose learning weeks',blocks,format_func=lambda n:f'Weeks {n+1}–{min(n+4,len(weeks))}',key=f'plan_block_{c}_{selected_name}_{months}')
@@ -444,9 +445,9 @@ def main():
             st.table([{'Rank': i, 'Career': c, 'Model support': f'{v:.1%}'} for i, (c,v) in enumerate(ranked[:3], 1)])
         development_section(x,best)
         latest=st.session_state.history[-1] if st.session_state.history else {}
-        st.download_button('Download professional PDF report', make_pdf(st.session_state.get('saved_student_name',st.session_state.get('student_name','')),x,ranked,SKILLS,PROFILES,priority,k,weighted,known=known,sources=latest.get('Sources')), 'CareerCompass_Report.pdf', mime='application/pdf',type='primary',icon=':material/download:')
+        st.download_button('Download professional PDF report', make_pdf(st.session_state.get('saved_student_name',st.session_state.get('student_name','')),x,ranked,SKILLS,PROFILES,priority,k,weighted,known=known,sources=latest.get('Sources')), 'CareerFinder_Report.pdf', mime='application/pdf',type='primary',icon=':material/download:')
         if 'SkillRatings' in latest:
-            st.download_button('Download skill assessment PDF',assessment_pdf(latest.get('Profile',{}).get('name',''),latest['SkillRatings'],latest['Sources'],latest['AssessmentEvidence']),file_name='CareerCompass_Skill_Assessment.pdf',mime='application/pdf',icon=':material/download:')
+            st.download_button('Download skill assessment PDF',assessment_pdf(latest.get('Profile',{}).get('name',''),latest['SkillRatings'],latest['Sources'],latest['AssessmentEvidence']),file_name='CareerFinder_Skill_Assessment.pdf',mime='application/pdf',icon=':material/download:')
         st.divider()
         st.subheader('Assessment history')
         history = st.session_state.history

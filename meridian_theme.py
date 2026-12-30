@@ -1,4 +1,4 @@
-"""Meridian visual design for CareerCompass.
+"""Meridian visual design for CareerFinder.
 
 All controls stay native Streamlit/Python widgets; this module supplies the
 two coordinated palettes, photo asset, and theme-aware presentation helpers.
@@ -69,7 +69,7 @@ FIELD_ICONS = {
     'Technology': ':material/terminal:',
 }
 
-BRAND_HTML = '<div class="meridian-brand"><span class="meridian-brand-icon" aria-hidden="true"></span><span class="meridian-brand-wordmark">CareerCompass</span></div>'
+BRAND_HTML = '<div class="meridian-brand"><svg class="meridian-brand-icon" viewBox="0 0 48 48" aria-hidden="true"><path fill="var(--cc-brand-lower)" d="M4 46C8 36 20 31 33 26C39 23 37 21 29 20L19 18C33 17 45 20 44 25C43 30 24 36 19 46Z"/><path fill="var(--cc-brand-upper)" d="M30 2a10 10 0 0 0-10 10c0 7 10 16 10 16s10-9 10-16A10 10 0 0 0 30 2Zm0 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z"/><path d="M12 43c5-5 12-8 19-11" fill="none" stroke="var(--cc-sidebar)" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="3 4"/></svg><span class="meridian-brand-wordmark">Career<span class="meridian-brand-accent">Finder</span></span></div>'
 
 HERO_PREVIEW = """
 <div class="meridian-preview-stack">
@@ -116,15 +116,13 @@ html, body, .stApp, [data-testid="stAppViewContainer"] {
 }
 [data-testid="stSidebar"]{border-right:1px solid var(--cc-border)!important;}
 [data-testid="stSidebar"] [data-testid="stSidebarContent"]{padding-top:.6rem}
-/* Signature concept 22: folded solid facets, diamond-shaped negative space. */
+/* CareerFinder: road and destination pin. */
 .meridian-brand {display:flex;align-items:center;gap:11px;margin:1rem 0 1.25rem;
     color:var(--cc-fg);white-space:nowrap;}
 .meridian-brand-wordmark{font-family:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
     font-size:1.1rem;font-weight:700;letter-spacing:-.045em;line-height:1.2;}
 .meridian-brand-icon{display:inline-block;flex:none;width:36px;height:34px;position:relative;}
-.meridian-brand-icon::before,.meridian-brand-icon::after{content:"";position:absolute;inset:0;display:block;}
-.meridian-brand-icon::before{background:var(--cc-brand-upper);clip-path:polygon(0 33%,42% 0,75% 0,100% 24%,75% 44%,53% 22%,26% 52%,0 70%);}
-.meridian-brand-icon::after{background:var(--cc-brand-lower);clip-path:polygon(0 69%,26% 51%,53% 78%,75% 56%,100% 75%,75% 100%,41% 100%);}
+.meridian-brand-accent{color:var(--cc-highlight);}
  .stApp [data-testid="stSidebar"] .stButton button{
     min-height:47px!important;border:1px solid var(--cc-border)!important;border-radius:11px!important;
     text-align:left!important;background:var(--cc-soft)!important;color:var(--cc-fg)!important;
