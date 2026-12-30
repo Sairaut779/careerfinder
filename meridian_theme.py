@@ -14,7 +14,7 @@ PALETTES = {
         'hero':'#F0F9F7', 'glass':'rgba(255,255,255,.91)',
         'glass-border':'rgba(255,255,255,.93)', 'gold':'#996B40',
         'gold-soft':'#F7EBDD','chart2':'#CA976B',
-        'brand-upper':'#073B49', 'brand-lower':'#00A98E',
+        'brand-upper':'#043442', 'brand-lower':'#007E6F',
         'button-primary':'linear-gradient(112deg,#086C63 0%,#087D75 100%)',
         'button-primary-hover':'linear-gradient(112deg,#087B70 0%,#096C65 100%)',
         'button-primary-border':'#087D75','button-primary-shadow':'rgba(5,111,99,.20)',
@@ -34,7 +34,7 @@ PALETTES = {
         'hero':'#0D2630', 'glass':'rgba(22,51,60,.90)',
         'glass-border':'rgba(121,232,212,.27)', 'gold':'#F7D6A7',
         'gold-soft':'#514A3C','chart2':'#E2B67D',
-        'brand-upper':'#D3F9ED', 'brand-lower':'#48E9C3',
+        'brand-upper':'#F8FCFC', 'brand-lower':'#78F9D7',
         'button-primary':'linear-gradient(112deg,#08675E 0%,#087D75 100%)',
         'button-primary-hover':'linear-gradient(112deg,#087B70 0%,#096C65 100%)',
         'button-primary-border':'#329B8F','button-primary-shadow':'rgba(0,0,0,.22)',
@@ -69,7 +69,75 @@ FIELD_ICONS = {
     'Technology': ':material/terminal:',
 }
 
-BRAND_HTML = '<div class="meridian-brand"><svg class="meridian-brand-icon" viewBox="0 0 48 48" aria-hidden="true"><path fill="var(--cc-brand-lower)" d="M4 46C8 36 20 31 33 26C39 23 37 21 29 20L19 18C33 17 45 20 44 25C43 30 24 36 19 46Z"/><path fill="var(--cc-brand-upper)" d="M30 2a10 10 0 0 0-10 10c0 7 10 16 10 16s10-9 10-16A10 10 0 0 0 30 2Zm0 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z"/><path d="M12 43c5-5 12-8 19-11" fill="none" stroke="var(--cc-sidebar)" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="3 4"/></svg><span class="meridian-brand-wordmark">Career<span class="meridian-brand-accent">Finder</span></span></div>'
+# Option 21. The tab icon and the sidebar share the same folded C and star.
+_MARK = """
+<defs>
+  <linearGradient id="cf21-inside" x1="15%" y1="50%" x2="100%" y2="25%">
+    <stop stop-color="#022f3a"/><stop offset=".44" stop-color="#004a4c"/>
+    <stop offset=".82" stop-color="#007d70"/><stop offset="1" stop-color="#00b990"/>
+  </linearGradient>
+  <linearGradient id="cf21-top" x1="12%" y1="94%" x2="71%" y2="3%">
+    <stop stop-color="#00b98d"/><stop offset=".51" stop-color="#00dbac"/>
+    <stop offset="1" stop-color="#64ffda"/>
+  </linearGradient>
+  <linearGradient id="cf21-base" x1="8%" y1="31%" x2="94%" y2="66%">
+    <stop stop-color="#003843"/><stop offset=".52" stop-color="#009982"/>
+    <stop offset="1" stop-color="#00efb5"/>
+  </linearGradient>
+</defs>
+<path fill="url(#cf21-inside)" d="M8 91C4 64 50 8 86 5C104 3 120 14 128 36
+  C134 54 122 65 103 59Q98 57 94 53L94 75Q101 68 111 69C128 70 136 89 126 104
+  C113 123 46 129 18 111Z"/>
+<path fill="url(#cf21-base)" d="M38 58C65 79 87 110 110 111
+  Q120 111 126 104C107 130 39 133 16 109Q0 91 38 58Z"/>
+<path fill="url(#cf21-top)" d="M19 112C-15 87 2 45 30 18
+  C54 -5 85 -4 106 9C89 2 76 15 56 38L31 66C15 84 11 99 19 112Z"/>
+<path fill="#fff" d="M84 33C89 51 98 61 121 63C98 65 89 76 83 94
+  C78 76 67 66 40 61C67 61 78 53 84 33Z"/>
+"""
+BRAND_ICON = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -5 136 136">{_MARK}</svg>'
+
+# Reuse the outlined letters so the logo looks the same without a webfont.
+_R = 'M0 15H12V20C15 14 21 13 26 15L23 26C17 25 13 28 13 35V53H0Z'
+_E = ('M37 37H12C13 44 22 46 28 40L36 46C33 51 27 54 19 54'
+      'C8 54 0 46 0 34C0 22 8 14 19 14C31 14 39 23 37 37Z'
+      'M12 30H25C24 22 14 22 12 30Z')
+_WORDMARK = f"""
+<g fill-rule="evenodd" transform="translate(151 36)">
+  <g fill="var(--cc-brand-upper)">
+    <path d="M50 11L40 19C32 9 14 12 14 27C14 42 31 47 40 36L50 44
+      C37 61 0 59 0 27C0 -2 35 -9 50 11Z"/>
+    <path transform="translate(50)" d="M3 19C12 12 35 10 35 29V53H23V50
+      C15 58 0 54 0 42C0 31 11 27 23 30C23 24 17 23 7 27Z
+      M23 37C18 35 12 36 12 41C12 47 23 46 23 38Z"/>
+    <path transform="translate(89)" d="{_R}"/>
+    <path transform="translate(114)" d="{_E}"/>
+    <path transform="translate(153)" d="{_E}"/>
+    <path transform="translate(192)" d="{_R}"/>
+  </g>
+  <g fill="var(--cc-brand-lower)">
+    <path transform="translate(222)" d="M0 53V5Q0 0 5 0H40L28 12H14Q14 19 6 21
+      H31L30 33H14V48Q14 53 9 53Z"/>
+    <path d="M258 53V21Q258 16 263 16H271V53Z"/>
+    <ellipse cx="265" cy="7" rx="8" ry="6" transform="rotate(-43 265 7)"/>
+    <path transform="translate(275)" d="M0 53V20Q0 15 5 15H13V18
+      C22 10 36 14 36 29V53H23V32C23 24 13 24 13 32V53Z"/>
+    <path transform="translate(313)" d="M27 0H40V53H27V50C17 59 0 53 0 34
+      C0 16 16 9 27 18Z M27 34C27 23 13 23 13 34C13 45 27 45 27 34Z"/>
+    <path transform="translate(356)" d="{_E}"/>
+    <path transform="translate(396)" d="{_R}"/>
+  </g>
+</g>
+"""
+# Keep the inline SVG on one line to avoid Markdown indentation rules.
+BRAND_HTML = " ".join(f"""
+<div class="meridian-brand">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 576 128"
+       role="img" aria-label="CareerFinder" focusable="false">
+    {_MARK}{_WORDMARK}
+  </svg>
+</div>
+""".split())
 
 HERO_PREVIEW = """
 <div class="meridian-preview-stack">
@@ -116,13 +184,9 @@ html, body, .stApp, [data-testid="stAppViewContainer"] {
 }
 [data-testid="stSidebar"]{border-right:1px solid var(--cc-border)!important;}
 [data-testid="stSidebar"] [data-testid="stSidebarContent"]{padding-top:.6rem}
-/* CareerFinder: road and destination pin. */
-.meridian-brand {display:flex;align-items:center;gap:11px;margin:1rem 0 1.25rem;
-    color:var(--cc-fg);white-space:nowrap;}
-.meridian-brand-wordmark{font-family:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
-    font-size:1.5rem;font-weight:750;letter-spacing:-.045em;line-height:1.2;}
-.meridian-brand-icon{display:inline-block;flex:none;width:48px;height:48px;position:relative;}
-.meridian-brand-accent{color:var(--cc-highlight);}
+/* Scale the complete logo with the sidebar without wrapping the name. */
+.meridian-brand {width:100%;max-width:17rem;margin:.75rem 0 1rem;line-height:0;}
+.meridian-brand svg {display:block;width:100%;height:auto;aspect-ratio:576 / 128;}
  .stApp [data-testid="stSidebar"] .stButton button{
     min-height:47px!important;border:1px solid var(--cc-border)!important;border-radius:11px!important;
     text-align:left!important;background:var(--cc-soft)!important;color:var(--cc-fg)!important;

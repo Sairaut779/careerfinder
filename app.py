@@ -1,3 +1,5 @@
+"""CareerFinder, a career guidance project based on CareerCompass."""
+
 from pathlib import Path
 import csv, random, math, json
 from copy import deepcopy
@@ -11,7 +13,7 @@ from report_pdf import make_pdf
 from career_details import DETAILS
 from flexible_roadmap import build_plan, plan_pdf, tracks_for, related_languages
 from skill_guidance import guidance, priority_label
-from meridian_theme import NAV_ICONS, FIELD_ICONS, BRAND_HTML, HERO_PREVIEW, theme_css, themed_bar_chart
+from meridian_theme import NAV_ICONS, FIELD_ICONS, BRAND_HTML, BRAND_ICON, HERO_PREVIEW, theme_css, themed_bar_chart
 from smart_assessment import render_assessment, assessment_pdf
 BASE=Path(__file__).resolve().parent
 LABELS=sorted(PROFILES)
@@ -150,7 +152,7 @@ def development_section(x,c):
     st.button('Open your personalized development plan',key='development_'+c,icon=':material/route:',on_click=open_plan,args=(c,))
 
 def main():
-    st.set_page_config(page_title='CareerFinder | Career guidance',page_icon='📍',layout='wide',initial_sidebar_state='auto')
+    st.set_page_config(page_title='CareerFinder | Career guidance',page_icon=BRAND_ICON,layout='wide',initial_sidebar_state='auto')
     train,test=load()
     st.session_state.setdefault('skills',[5]*len(SKILLS))
     st.session_state.setdefault('history',[])
@@ -158,7 +160,6 @@ def main():
     if st.session_state.nav_group not in PAGES:
         st.session_state.nav_group = 'Home'
     st.sidebar.markdown(BRAND_HTML,unsafe_allow_html=True)
-    st.sidebar.caption("Adapted from CareerCompass")
     group=st.session_state.nav_group
     for name in PAGES:
         st.sidebar.button(name, key='nav_button_'+name, icon=NAV_ICONS[name], type='primary' if name==group else 'secondary', use_container_width=True, on_click=navigate,args=(name,))
